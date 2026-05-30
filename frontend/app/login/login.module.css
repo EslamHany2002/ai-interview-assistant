@@ -1,0 +1,575 @@
+/* ── Keyframes ── */
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(77, 142, 255, 0.2),
+      0 0 32px rgba(77, 142, 255, 0.12),
+      0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(77, 142, 255, 0.35),
+      0 0 48px rgba(77, 142, 255, 0.22),
+      0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ── Stagger animation steps ── */
+
+.animStep1 {
+  opacity: 0;
+  animation: fadeSlideIn 0.55s ease forwards;
+  animation-delay: 0.05s;
+}
+
+.animStep2 {
+  opacity: 0;
+  animation: fadeSlideIn 0.55s ease forwards;
+  animation-delay: 0.18s;
+}
+
+.animStep3 {
+  opacity: 0;
+  animation: fadeSlideIn 0.55s ease forwards;
+  animation-delay: 0.31s;
+}
+
+.animStep4 {
+  opacity: 0;
+  animation: fadeSlideIn 0.55s ease forwards;
+  animation-delay: 0.44s;
+}
+
+.animStep5 {
+  opacity: 0;
+  animation: fadeSlideIn 0.55s ease forwards;
+  animation-delay: 0.57s;
+}
+
+/* ── Page shell ── */
+
+.page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(0deg, #0e1322 0%, #0e1322 100%), #fff;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  position: relative;
+}
+
+/* ── Left panel ── */
+
+.leftPanel {
+  display: flex;
+  padding: 0 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  background: linear-gradient(135deg, #090e1c 0%, #0e1322 50%, rgba(87, 27, 193, 0.2) 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.decorativeBg {
+  width: 640px;
+  height: 1024px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.blurCircleBlue {
+  width: 384px;
+  height: 384px;
+  border-radius: 9999px;
+  background: rgba(173, 198, 255, 0.2);
+  filter: blur(50px);
+  position: absolute;
+  left: 160px;
+  top: 256px;
+}
+
+.blurCirclePurple {
+  width: 384px;
+  height: 384px;
+  border-radius: 9999px;
+  background: rgba(87, 27, 193, 0.2);
+  filter: blur(50px);
+  position: absolute;
+  left: 96px;
+  top: 384px;
+}
+
+.brandingOverlay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  left: 40px;
+  top: 40px;
+}
+
+.brandLogo {
+  width: 40px;
+  height: 40px;
+}
+
+.brandName {
+  color: #adc6ff;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -1.2px;
+}
+
+.leftContent {
+  display: flex;
+  max-width: 512px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+  position: relative;
+}
+
+.iconContainer {
+  display: flex;
+  width: 256px;
+  height: 256px;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.iconGlow {
+  width: 256px;
+  height: 256px;
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(173, 198, 255, 0.2);
+  box-shadow: 0 0 20px 0 rgba(59, 130, 246, 0.3);
+  filter: blur(32px);
+}
+
+.iconCard {
+  display: flex;
+  padding: 32px;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 24px;
+  border: 1px solid rgba(173, 198, 255, 0.3);
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.brandIcon {
+  width: 128px;
+  height: 128px;
+}
+
+.heroHeading {
+  display: flex;
+  padding-top: 24px;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+}
+
+.heroText {
+  color: #dee1f7;
+  text-align: center;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 60px;
+  letter-spacing: -0.96px;
+  background: linear-gradient(107deg, #adc6ff 0%, #d0bcff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+}
+
+.checkIcon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 9999px;
+  background: rgba(74, 225, 118, 0.2);
+  flex-shrink: 0;
+}
+
+.featureLabel {
+  color: #c2c6d6;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* ── Right panel ── */
+
+.rightPanel {
+  display: flex;
+  padding: 48px 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  background: #090e1c;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating particles canvas — fills the right panel */
+.particlesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle radial overlay so the center feels deeper behind the card */
+.panelOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(9, 14, 28, 0.0) 0%, rgba(9, 14, 28, 0.55) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Glassmorphism card ── */
+
+.formContainer {
+  display: flex;
+  width: 448px;
+  max-width: 448px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+
+  /* Glassmorphism */
+  padding: 48px 44px;
+  border-radius: 24px;
+  background: rgba(10, 15, 35, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(77, 142, 255, 0.28);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ── Form header ── */
+
+.formHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.welcomeTitle {
+  align-self: stretch;
+  color: #dee1f7;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.32px;
+  margin: 0;
+}
+
+.welcomeSubtitle {
+  align-self: stretch;
+  color: #c2c6d6;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  margin: 0;
+}
+
+/* ── Form fields ── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  align-self: stretch;
+}
+
+.emailField {
+  height: 82px;
+  align-self: stretch;
+  position: relative;
+}
+
+.fieldLabel {
+  color: #c2c6d6;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+  position: absolute;
+  left: 4px;
+  top: 0;
+}
+
+.inputWrapper {
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 100%;
+}
+
+.inputInner {
+  display: flex;
+  padding: 16px 16px 16px 48px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid rgba(66, 71, 84, 0.3);
+  background: rgba(26, 31, 47, 0.7);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inputInner:focus-within {
+  border-color: rgba(77, 142, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(77, 142, 255, 0.1);
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8c909f;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.textInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #dee1f7;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+}
+
+.textInput::placeholder {
+  color: rgba(140, 144, 159, 0.5);
+}
+
+.passwordField {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.passwordLabelRow {
+  display: flex;
+  padding: 0 4px;
+  align-items: center;
+  align-self: stretch;
+}
+
+.passwordInputWrapper {
+  display: flex;
+  align-self: stretch;
+  position: relative;
+}
+
+.passwordInputInner {
+  display: flex;
+  padding: 16px 48px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 12px;
+  border: 1px solid rgba(66, 71, 84, 0.3);
+  background: rgba(26, 31, 47, 0.7);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.passwordInputInner:focus-within {
+  border-color: rgba(77, 142, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(77, 142, 255, 0.1);
+}
+
+.eyeButton {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #8c909f;
+}
+
+/* ── Submit button ── */
+
+.submitButton {
+  display: flex;
+  padding: 16px 0;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #4d8eff 0%, #571bc1 100%);
+  box-shadow: 0 0 20px 0 rgba(59, 130, 246, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+
+.submitButton:hover:not(:disabled) {
+  box-shadow: 0 0 32px 0 rgba(59, 130, 246, 0.5);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitButtonText {
+  color: #002e6a;
+  text-align: center;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+/* ── Error & footer ── */
+
+.errorMessage {
+  color: #f87171;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 14px;
+  align-self: stretch;
+  text-align: center;
+  margin: 0;
+}
+
+.signupFooter {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  align-self: stretch;
+}
+
+.signupText {
+  color: #c2c6d6;
+  text-align: center;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.signupLink {
+  color: #d0bcff;
+  text-align: center;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.signupLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .leftPanel {
+    display: none;
+  }
+
+  .rightPanel {
+    padding: 32px 24px;
+  }
+
+  .formContainer {
+    width: 100%;
+    max-width: 448px;
+    padding: 36px 28px;
+  }
+}
